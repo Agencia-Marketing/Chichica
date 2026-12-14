@@ -31,7 +31,13 @@ Amatic SC (títulos) y Calibri Light (cuerpo). El sitio usa hoy Caprasimo y Figt
 
 ## Equipo
 
-Lista en `src/pages/nosotros.astro` (`equipo`). Fotos en `public/fotos/equipo/<slug>.webp`; con `photo: null` se muestran iniciales. Fotos nuevas: convertir a webp (`cwebp -q 80 -resize 0 1000`, ~1000 px de alto) con nombre en kebab-case y no dejar el JPEG original en `public/`. Todo el equipo ya tiene foto.
+Lista en `src/pages/nosotros.astro` (`equipo`). Fotos en `public/fotos/equipo/<slug>.webp`; con `photo: null` se muestran iniciales. Fotos nuevas: convertir a webp (`cwebp -q 80 -resize 0 1000`, ~1000 px de alto) con nombre en kebab-case y no dejar el JPEG original en `public/`. Todo el equipo ya tiene foto. La foto grupal de la sección es `public/fotos/equipo-chichica.webp`.
+
+## Empresas y galería
+
+Logos de empresas: lista `empresas` en `src/pages/empresas.astro`, archivos en `public/fotos/sponsor/<slug>.webp`. Se muestran a 52 px de alto, así que hay que recortar el margen blanco antes de convertir a webp (`cwebp -q 90`).
+
+Galería de voluntariado: `src/pages/voluntariado.astro`. Las variantes `--big` (2x2), `--tall` (1x2) y `--wide` (2x1) suman 16 celdas; al agregar o quitar fotos, mantener un múltiplo de 4 para que no queden huecos.
 
 ## Iconos
 
