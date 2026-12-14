@@ -73,7 +73,10 @@ import Layout from '../layouts/Layout.astro';
         <div class="galeria__item"><img src="/fotos/voluntariado-1.webp" width="1197" height="1087" alt="Entrega de calzado escolar" class="cover-img" /></div>
         <div class="galeria__item galeria__item--tall"><img src="/fotos/voluntariado-5.webp" width="1450" height="1087" alt="Comedor infantil" class="cover-img" /></div>
         <div class="galeria__item"><img src="/fotos/voluntariado-7.webp" width="1906" height="1087" alt="Taller comunitario" class="cover-img" /></div>
+        <div class="galeria__item galeria__item--tall"><img src="/fotos/voluntariado-sendero.webp" width="816" height="1087" alt="Voluntarios llevando donaciones por un sendero" class="cover-img" /></div>
+        <div class="galeria__item galeria__item--wide"><img src="/fotos/voluntariado-grupo.webp" width="1200" height="1600" alt="Grupo de voluntarios de Fundación ChiChiCa" class="cover-img" style="object-position:center 53%" /></div>
         <div class="galeria__item"><img src="/fotos/voluntariado-6.webp" width="1450" height="1087" alt="Jornada logística — entrega de mochilas" class="cover-img" /></div>
+        <div class="galeria__item galeria__item--wide"><img src="/fotos/navidad-toabre.webp" width="1600" height="1066" alt="Navidad con niños y voluntarios en Toabré" class="cover-img" style="object-position:center 55%" /></div>
         <div class="galeria__item"><img src="/fotos/navidad-2.webp" width="5184" height="3456" alt="Fiesta de Navidad" class="cover-img" /></div>
       </div>
     </div>
@@ -123,10 +126,11 @@ import Layout from '../layouts/Layout.astro';
   .galeria-section { background: var(--color-bg); padding: 110px 28px; }
   .galeria-section__inner { max-width: 1140px; margin: 0 auto; }
   .galeria-section__inner > h2 { font-size: clamp(30px, 3.6vw, 44px); text-align: center; margin: 0 0 56px; }
-  .galeria { display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-rows: 190px; gap: 20px; }
+  .galeria { display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-rows: 190px; grid-auto-flow: dense; gap: 20px; }
   .galeria__item { border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow-sm); }
   .galeria__item--big { grid-column: span 2; grid-row: span 2; }
   .galeria__item--tall { grid-row: span 2; }
+  .galeria__item--wide { grid-column: span 2; }
 
   .cta-final { background: var(--color-accent); padding: 100px 28px; text-align: center; }
   .cta-final__inner { max-width: 760px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; gap: 32px; }

@@ -6,7 +6,6 @@ const equipo = [
   { photo: 'ana-laura-valdes', nombre: 'Ana Laura Valdes', rol: 'Mercadeo' },
   { photo: 'mitzie-lasso', nombre: 'Mitzie Lasso', rol: 'Finanzas' },
   { photo: 'stephanie-deans', nombre: 'Stephanie Deans', rol: 'Operaciones' },
-  { photo: 'anika-batista', nombre: 'Anika Batista', rol: 'Join Ventures' },
   { photo: 'lucero-loo', nombre: 'Lucero Loo', rol: 'Join Ventures' },
   { photo: 'nadine-zapata', nombre: 'Nadine Zapata', rol: 'Proyectos' },
   { photo: 'arturo-santos', nombre: 'Arturo Santos', rol: 'Proyectos' },
@@ -124,6 +123,7 @@ const aliados = [
     <div class="equipo__inner">
       <h2>Las personas detrás</h2>
       <p class="equipo__lead">Somos personas que decidieron no mirar hacia otro lado.</p>
+      <div class="equipo__foto"><img src="/fotos/equipo-chichica.webp" width="1400" height="1867" loading="lazy" alt="Integrantes del equipo de Fundación ChiChiCa con gorras de la fundación" class="cover-img" style="object-position:center 36%" /></div>
       <div class="equipo__grid">
         {equipo.map((p) => (
           <div class="equipo__item">
@@ -220,6 +220,7 @@ const aliados = [
   .equipo__inner { max-width: 900px; margin: 0 auto; text-align: center; }
   .equipo__inner > h2 { font-size: clamp(32px, 3.8vw, 46px); margin: 0 0 14px; }
   .equipo__lead { font-size: 18px; color: var(--color-neutral-700); margin: 0 0 56px; }
+  .equipo__foto { max-width: 640px; aspect-ratio: 6 / 5; margin: 0 auto 64px; border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow-md); }
   .equipo__grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 28px; }
   .equipo__item { display: flex; flex-direction: column; align-items: center; gap: 10px; width: 168px; }
   .equipo__meta { font-size: 13.5px; color: var(--color-neutral-600); line-height: 1.3; }
