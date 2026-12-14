@@ -19,7 +19,7 @@ Contraste: el texto blanco sobre `#F26A1B` queda cerca de 3:1. Para texto peque�
 
 ## Logo
 
-`public/fotos/logo/`: `logo-orange.webp` (Nav y Footer), `logo-white.webp` (fondos naranja), `logo-black.jpg`.
+`public/fotos/logo/`: `logo-chichica.webp` (Nav y Footer; naranja con contorno marrón, recortado al área visible), `logo-orange.webp` (versión anterior, sin uso), `logo-white.webp` (fondos naranja), `logo-black.jpg`.
 
 ## Favicon
 
