@@ -1,17 +1,59 @@
+---
+import { enlaces, links, redes } from '../data/sitio';
+
+const anio = new Date().getFullYear();
+---
+
 <footer class="site-footer">
   <div class="site-footer__inner">
-    <div class="brand">
-      <img src="/fotos/logo/logo-chichica.webp" width="511" height="400" alt="Fundación ChiChiCa" class="brand__mark" />
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a href="/" class="footer-brand__link">
+          <img src="/fotos/logo/logo-chichica.webp" width="511" height="400" alt="Fundación ChiChiCa" class="footer-brand__mark" />
+        </a>
+        <p class="footer-brand__tagline">Educación accesible.<br />Futuro posible.</p>
+        <ul class="footer-social">
+          {redes.map((r) => (
+            <li>
+              <a href={r.url} target="_blank" rel="noopener noreferrer" aria-label={`${r.nombre} (se abre en una pestaña nueva)`} class="footer-social__link">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d={r.icono}></path></svg>
+              </a>
+            </li>
+          ))}
+          <li>
+            <a href="mailto:impacto@chichica.org" aria-label="Correo electrónico" class="footer-social__link">
+              <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="2.5"></rect><path d="m3 7 9 6.5L21 7"></path></svg>
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <nav class="footer-col" aria-label="Pie de página">
+        <h2 class="footer-col__title">Explora</h2>
+        <ul class="footer-col__list">
+          {links.map((l) => <li><a href={l.href} class="footer-link">{l.label}</a></li>)}
+        </ul>
+      </nav>
+
+      <div class="footer-col">
+        <h2 class="footer-col__title">Enlaces</h2>
+        <ul class="footer-col__list">
+          {enlaces.map((e) => <li><a href={e.href} class="footer-link">{e.label}</a></li>)}
+        </ul>
+      </div>
+
+      <div class="footer-col footer-col--contacto">
+        <h2 class="footer-col__title">Contacto</h2>
+        <ul class="footer-col__list">
+          <li><a href="mailto:impacto@chichica.org" class="footer-link">impacto@chichica.org</a></li>
+          <li>Panamá</li>
+        </ul>
+      </div>
     </div>
-    <div class="footer-links">
-      <div class="footer-contact">
-        <a href="mailto:impacto@chichica.org">impacto@chichica.org</a>
-        <a href="https://instagram.com/fundacionchichica">@fundacionchichica</a>
-        <a href="https://chichica.org">chichica.org</a>
-      </div>
-      <div class="footer-legal">
-        RUC 25042428-3-2020 DV 0<br />Fundación sin fines de lucro · Panamá
-      </div>
+
+    <div class="footer-legal">
+      <span>© {anio} Fundación ChiChiCa · Sin fines de lucro</span>
+      <span>RUC 25042428-3-2020 DV 0</span>
     </div>
   </div>
 </footer>
@@ -19,33 +61,57 @@
 <style>
   .site-footer {
     background: #fff;
-    border-top: 1px solid rgba(32, 30, 29, 0.08);
-    padding: 56px 28px 40px;
+    border-top: 1px solid var(--color-divider);
+    padding: 64px 28px 28px;
   }
-  .site-footer__inner {
-    max-width: 1140px;
-    margin: 0 auto;
-    display: flex;
-    align-items: flex-start;
-    justify-content: space-between;
-    gap: 40px;
-    flex-wrap: wrap;
-  }
-  .brand { display: flex; align-items: center; gap: 10px; }
-  .brand__mark { height: 56px; width: auto; }
-  .footer-links {
-    display: flex;
+  .site-footer__inner { max-width: 1140px; margin: 0 auto; }
+  .footer-top {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1.2fr;
     gap: 48px;
+    padding-bottom: 48px;
+  }
+  .footer-brand__link { display: inline-block; }
+  .footer-brand__mark { height: 84px; width: auto; }
+  .footer-brand__tagline { margin: 18px 0 22px; font-size: 16px; font-weight: 600; color: var(--color-neutral-800); }
+
+  .footer-social { display: flex; flex-wrap: wrap; gap: 10px; margin: 0; padding: 0; list-style: none; }
+  .footer-social__link {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: var(--color-accent-100);
+    color: var(--color-accent-700);
+    transition: background-color .2s ease, color .2s ease, transform .2s ease;
+  }
+  .footer-social__link:hover { background: var(--color-accent); color: #fff; transform: translateY(-2px); }
+
+  .footer-col__title { font-size: 19px; margin: 0 0 14px; }
+  .footer-col__list { margin: 0; padding: 0; list-style: none; font-size: 15px; line-height: 1.5; color: var(--color-neutral-700); }
+  .footer-col__list li { padding: 5px 0; }
+  .footer-link { color: var(--color-neutral-700); transition: color .2s ease; }
+  .footer-link:hover { color: var(--color-accent-700); text-decoration: underline; text-underline-offset: 4px; }
+
+  .footer-legal {
+    display: flex;
     flex-wrap: wrap;
-    font-size: 15px;
-    line-height: 2;
+    justify-content: space-between;
+    gap: 6px 24px;
+    border-top: 1px solid var(--color-divider);
+    padding-top: 22px;
+    font-size: 13px;
     color: var(--color-neutral-700);
   }
-  .footer-contact { display: flex; flex-direction: column; }
-  .footer-legal {
-    font-size: 13px;
-    color: var(--color-neutral-500);
-    line-height: 1.7;
-    align-self: flex-end;
+
+  @media (max-width: 900px) {
+    .footer-top { grid-template-columns: repeat(3, 1fr); gap: 40px 32px; }
+    .footer-brand { grid-column: 1 / -1; }
+  }
+  @media (max-width: 560px) {
+    .site-footer { padding-top: 48px; }
+    .footer-top { grid-template-columns: 1fr 1fr; gap: 32px 24px; padding-bottom: 36px; }
+    .footer-col--contacto { grid-column: 1 / -1; }
   }
 </style>

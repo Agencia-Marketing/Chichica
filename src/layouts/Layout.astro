@@ -6,6 +6,7 @@ import '@fontsource/caprasimo/400.css';
 import '../styles/global.css';
 import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
+import { redes } from '../data/sitio';
 
 interface Props {
   title: string;
@@ -22,7 +23,7 @@ const jsonLd = {
   name: 'Fundación ChiChiCa',
   url: 'https://chichica.org',
   email: 'impacto@chichica.org',
-  sameAs: ['https://instagram.com/fundacionchichica'],
+  sameAs: redes.map((r) => r.url),
   areaServed: {
     '@type': 'Country',
     name: 'Panamá',

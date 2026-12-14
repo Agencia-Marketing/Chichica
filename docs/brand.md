@@ -39,6 +39,10 @@ Logos de empresas: lista `empresas` en `src/pages/empresas.astro`, archivos en `
 
 Galería de voluntariado: `src/pages/voluntariado.astro`. Las variantes `--big` (2x2), `--tall` (1x2) y `--wide` (2x1) suman 16 celdas; al agregar o quitar fotos, mantener un múltiplo de 4 para que no queden huecos.
 
+## Redes sociales y enlaces
+
+`src/data/sitio.ts` reúne los enlaces del menú (`links`), los del footer (`enlaces`) y las redes (`redes`). Las redes aparecen en el footer y en los datos para buscadores (`sameAs`). Los iconos son trazados de Simple Icons; las direcciones salen del Linktree oficial (`linktr.ee/chichica`).
+
 ## Iconos
 
 Los iconos en línea usan `currentColor` y heredan el naranja. Los 11 stickers `public/fotos/iconos/icono-01..11.webp` existen pero no se usan en el sitio.

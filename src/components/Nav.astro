@@ -1,16 +1,10 @@
 ---
+import { links } from '../data/sitio';
+
 interface Props {
   current: 'inicio' | 'nosotros' | 'apadrina' | 'voluntariado' | 'empresas';
 }
 const { current } = Astro.props;
-
-const links = [
-  { href: '/', key: 'inicio', label: 'Inicio' },
-  { href: '/nosotros', key: 'nosotros', label: 'Nosotros' },
-  { href: '/apadrina', key: 'apadrina', label: 'Apadrina' },
-  { href: '/voluntariado', key: 'voluntariado', label: 'Voluntariado' },
-  { href: '/empresas', key: 'empresas', label: 'Empresas' },
-] as const;
 ---
 
 <header class="site-header">
