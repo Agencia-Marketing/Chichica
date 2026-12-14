@@ -9,12 +9,15 @@ import Footer from '../components/Footer.astro';
 import { redes } from '../data/sitio';
 
 interface Props {
+  /** Título completo, con la marca incluida. */
   title: string;
   description: string;
-  current: 'inicio' | 'nosotros' | 'apadrina' | 'voluntariado' | 'empresas';
+  current?: 'inicio' | 'nosotros' | 'apadrina' | 'voluntariado' | 'empresas';
+  /** Excluye la página de los buscadores (p. ej. la 404). */
+  noindex?: boolean;
 }
 
-const { title, description, current } = Astro.props;
+const { title, description, current, noindex = false } = Astro.props;
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 
 const jsonLd = {
@@ -42,22 +45,22 @@ const jsonLd = {
     <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
     <link rel="icon" href="/favicon.ico" sizes="any" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
-    <link rel="canonical" href={canonicalURL} />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonicalURL} />}
     <meta name="generator" content={Astro.generator} />
 
-    <title>{title} · Fundación ChiChiCa</title>
+    <title>{title}</title>
     <meta name="description" content={description} />
     <meta name="theme-color" content="#F26A1B" />
 
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Fundación ChiChiCa" />
-    <meta property="og:title" content={`${title} · Fundación ChiChiCa`} />
+    <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonicalURL} />
     <meta property="og:locale" content="es_PA" />
 
     <meta name="twitter:card" content="summary" />
-    <meta name="twitter:title" content={`${title} · Fundación ChiChiCa`} />
+    <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
 
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />

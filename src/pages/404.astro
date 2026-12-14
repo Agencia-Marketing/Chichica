@@ -1,0 +1,35 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout
+  title="Página no encontrada | Fundación ChiChiCa"
+  description="La página que buscas no existe o cambió de dirección."
+  noindex
+>
+  <section class="no-encontrada">
+    <h1>Este camino no llega a ninguna parte</h1>
+    <p>La página que buscas no existe o cambió de dirección.</p>
+    <a href="/" class="btn-cta no-encontrada__cta">Volver al inicio</a>
+  </section>
+</Layout>
+
+<style>
+  .no-encontrada {
+    min-height: 70vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1.25rem;
+    padding: 9rem 1.5rem 5rem;
+    text-align: center;
+  }
+  .no-encontrada__cta {
+    padding: 0.9rem 1.75rem;
+    border-radius: 999px;
+    background: var(--color-accent-700);
+    color: #fff;
+    font-weight: 700;
+  }
+</style>
